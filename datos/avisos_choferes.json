@@ -4,13 +4,6 @@
  "avisos": [
   {
    "fecha": "01/12/2026",
-   "tipo": "Comisaría",
-   "lat": -34.99419,
-   "lon": -59.31402,
-   "comentario": "Comisaría sobre la RP 41, en Navarro."
-  },
-  {
-   "fecha": "01/12/2026",
    "tipo": "Pozos en la ruta: andá despacio",
    "lat": -34.99745,
    "lon": -59.31437,

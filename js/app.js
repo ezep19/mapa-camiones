@@ -13,7 +13,7 @@
    10. Utilidades
 */
 'use strict';
-var VERSION_APP = 129;   // se muestra abajo en "Qué mostrar" (para saber si el celular tiene la última)
+var VERSION_APP = 130;   // se muestra abajo en "Qué mostrar" (para saber si el celular tiene la última)
 
 // ===== 1. Configuración de capas y colores =====
 // forma: 'linea', 'punteada' o 'punto' (los puntos se dibujan como círculo)
@@ -2260,7 +2260,20 @@ function leerCSV(texto) {
 }
 
 // Columnas de la hoja "Aprobados": fecha, qué pasa, ubicación, qué decía el mapa, medida, comentario
+// v130: AVISOS DE CHOFERES CARGADOS A MANO (datos/avisos_choferes.json). El chofer manda avisos desde la navegación (pozos,
+// arreglos, curvas, vías rotas...); los que no son radares ni lugares útiles los cargo ahí y se muestran como reportes
+// (📣) para todos, sin tocar su planilla. Los que tienen `hasta` dejan de mostrarse pasada esa fecha.
+var avisosChoferes = { filas: [], ultimas: [] };
+bajarJSON('avisos_choferes.json').then(function (d) {
+  var hoy = new Date().toISOString().slice(0, 10);
+  avisosChoferes.filas = ((d && d.avisos) || []).filter(function (a) {
+    return a && typeof a.lat === 'number' && typeof a.lon === 'number' && (!a.hasta || a.hasta >= hoy);
+  }).map(function (a) { return [a.fecha || '', a.tipo || 'Aviso de un chofer', a.lat + ', ' + a.lon, 'Aviso de un chofer', a.medida || '', a.comentario || '']; });
+  if (avisosChoferes.filas.length) mostrarReportes(avisosChoferes.ultimas);
+});
 function mostrarReportes(filas) {
+  avisosChoferes.ultimas = filas = filas || [];
+  filas = filas.concat(avisosChoferes.filas);   // v130
   var features = [];
   filas.forEach(function (f) {
     var m = /(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/.exec(f[2] || '');

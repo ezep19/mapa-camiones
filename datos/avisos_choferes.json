@@ -1,0 +1,51 @@
+{
+ "actualizado": "2026-12-01",
+ "nota": "Avisos de choferes que se cargan a mano desde la planilla de reportes (los que no son radares ni lugares útiles). Se muestran como reportes (📣, 'verificá en el lugar'). 'hasta' = fecha en que se dejan de mostrar (pozos y arreglos se arreglan). OJO con 'tipo': si dice prohibid / peso / cortad / obra / puente / paso bajo, la ruta lo ESQUIVA como si no se pudiera pasar.",
+ "avisos": [
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Comisaría",
+   "lat": -34.99419,
+   "lon": -59.31402,
+   "comentario": "Comisaría sobre la RP 41, en Navarro."
+  },
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Pozos en la ruta: andá despacio",
+   "lat": -34.99745,
+   "lon": -59.31437,
+   "comentario": "RP 41 en Navarro: pozos o ruta rota.",
+   "hasta": "2027-03-01"
+  },
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Vías del tren rotas y pozos: pasá despacio",
+   "lat": -35.16542,
+   "lon": -59.13912,
+   "comentario": "RP 41, cruce de vías cerca de Lobos: las vías están rotas y hay pozos.",
+   "hasta": "2027-06-01"
+  },
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Arreglos en la ruta: andá despacio",
+   "lat": -35.39278,
+   "lon": -58.81182,
+   "comentario": "RN 3 en San Miguel del Monte: están trabajando en la ruta, puede haber un carril menos.",
+   "hasta": "2027-01-20"
+  },
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Curva peligrosa: bajá la velocidad",
+   "lat": -35.62841,
+   "lon": -58.56675,
+   "comentario": "RP 41: curva peligrosa, bajá la velocidad."
+  },
+  {
+   "fecha": "01/12/2026",
+   "tipo": "Curva peligrosa: bajá la velocidad",
+   "lat": -35.71234,
+   "lon": -58.56449,
+   "comentario": "RP 41: curva peligrosa."
+  }
+ ]
+}
